@@ -130,9 +130,9 @@ I also tested the full workflows manually in Postman and in the browser (add, ed
 ![Summary table](docs/screenshots/summary.png)
 ![Mongodb](docs/screenshots/mongodb_db.png)
 ![Filter](docs/screenshots/filter.png)
-![Server run from Backend](docs/screenshots/server_run.png)
-![Client run from Backend](docs/screenshots/client_run.png)
-![API test in Postman](docs/screenshots/postman.png)
+![Server run from Frontend](docs/screenshots/server_run.jpg)
+![Client run from Frontend](docs/screenshots/client_run.png)
+![API test in Postman](docs/screenshots/postman.jpg)
 
 
 ## AI development experience (Code0)
