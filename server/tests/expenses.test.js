@@ -136,3 +136,49 @@ describe('unknown routes', () => {
     expect(res.body.message).toMatch(/not found/i);
   });
 });
+
+describe('amount and month validation', () => {
+  it('rejects an amount with more than 2 decimal places', async () => {
+    const res = await request(app).post('/api/expenses').send({ ...valid, amount: 0.004 });
+    expect(res.status).toBe(400);
+  });
+
+  it('rejects an amount of zero', async () => {
+    const res = await request(app).post('/api/expenses').send({ ...valid, amount: 0 });
+    expect(res.status).toBe(400);
+  });
+
+  it('rejects an unrealistic month year', async () => {
+    const res = await request(app).get('/api/expenses?month=0099-01');
+    expect(res.status).toBe(400);
+  });
+});
+
+describe('update validation', () => {
+  it('rejects an invalid update and leaves the stored expense unchanged', async () => {
+    const created = await Expense.create(valid);
+    const res = await request(app)
+      .put(`/api/expenses/${created._id}`)
+      .send({ ...valid, category: 'Nope' });
+    expect(res.status).toBe(400);
+    expect((await Expense.findById(created._id)).category).toBe('Food');
+  });
+});
+
+describe('summary filters', () => {
+  it('returns zeros when there are no expenses', async () => {
+    const res = await request(app).get('/api/expenses/summary');
+    expect(res.body).toMatchObject({ total: 0, count: 0, byCategory: [] });
+  });
+
+  it('respects the month filter at month boundaries', async () => {
+    await Expense.create([
+      { title: 'First', amount: 10, category: 'Food', date: '2026-12-01T00:00:00.000Z' },
+      { title: 'Last', amount: 20, category: 'Food', date: '2026-12-31T23:59:59.000Z' },
+      { title: 'Next month', amount: 40, category: 'Food', date: '2027-01-01T00:00:00.000Z' },
+    ]);
+    const res = await request(app).get('/api/expenses/summary?month=2026-12');
+    expect(res.body.total).toBe(30);
+    expect(res.body.count).toBe(2);
+  });
+});
