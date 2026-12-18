@@ -12,3 +12,5 @@ button.danger { color: #b91c1c; border-color: #fca5a5; }
 .field label { font-size: 14px; margin-bottom: 4px; }
 .field input, .field select, .field textarea { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
 .field-error { color: #b91c1c; font-size: 13px; margin-top: 4px; }
+.filters { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.filters .field { margin-bottom: 0; }

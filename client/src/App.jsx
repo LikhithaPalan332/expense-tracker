@@ -2,28 +2,31 @@ import { useEffect, useState } from 'react';
 import { getExpenses, deleteExpense, parseError } from './api/expenses';
 import ExpenseList from './components/ExpenseList';
 import ExpenseForm from './components/ExpenseForm';
+import Filters from './components/Filters';
 
 export default function App() {
   const [expenses, setExpenses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null); // the expense being edited, or null
-
+  const [filters, setFilters] = useState({ category: '', month: '' });
   const loadExpenses = async () => {
-    try {
-      setError('');
-      setExpenses(await getExpenses());
-    } catch (err) {
-      setError(parseError(err).message);
-    } finally {
-      setLoading(false);
-    }
+  try {
+    setError('');
+    // Only send filters that have a value
+    const params = Object.fromEntries(Object.entries(filters).filter(([, v]) => v));
+    setExpenses(await getExpenses(params));
+  } catch (err) {
+    setError(parseError(err).message);
+  } finally {
+    setLoading(false);
+  }
   };
 
   useEffect(() => {
     loadExpenses();
-  }, []);
-
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters]);
   const handleSaved = async () => {
     setEditing(null);
     await loadExpenses();
@@ -53,6 +56,9 @@ export default function App() {
           onSaved={handleSaved}
           onCancel={() => setEditing(null)}
         />
+      </div>
+      <div className="card">
+      <Filters filters={filters} onChange={setFilters} />
       </div>
 
       <div className="card">
