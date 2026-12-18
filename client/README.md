@@ -126,7 +126,6 @@ I also tested the full workflows manually in Postman and in the browser (add, ed
 
 ## Screenshots
 
-<!-- Replace with your real file names from docs/screenshots -->
 ![Main view](docs/screenshots/main_page.png)
 ![Summary table](docs/screenshots/summary.png)
 ![Mongodb](docs/screenshots/mongodb_db.png)
@@ -135,7 +134,6 @@ I also tested the full workflows manually in Postman and in the browser (add, ed
 ![Client run from Backend](docs/screenshots/client_run.png)
 ![API test in Postman](docs/screenshots/postman.png)
 
-Demo link: <optional>
 
 ## AI development experience (Code0)
 
