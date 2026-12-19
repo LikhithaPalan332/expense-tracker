@@ -29,7 +29,7 @@ This file records how I used the Code0 (CodeZero) VS Code extension while buildi
 - **What I verified myself:**
   - The first error was `Missing required sub-document 'driver' in the client metadata document`, thrown from `mongoose.connect` against `mongodb-memory-server`.
   - `npm ls mongoose mongodb` showed Mongoose 9.13.6 and mongodb-memory-server both use mongodb@7.9.1, so it was not a version mismatch.
-  - I switched the tests to a separate Atlas database (`expense-tracker-test`). The next failure was `Could not connect to any servers`, caused by my current IP missing from Atlas Network Access. After allowing it, all 12 tests passed.
+  - I switched the tests to a separate Atlas database (`expense-tracker-test`). The next failure was `Could not connect to any servers`, caused by my current IP missing from Atlas Network Access. After allowing it, all tests passed.
 - **Outcome:** Replaced `mongodb-memory-server` with a separate Atlas test database. The tests refuse to run unless the database name contains `-test`, so they can never delete real data. I never found the root cause of the in-memory handshake error, and I did not spend more time on it. Code0's explanation was too general to act on, so the debugging was mine.
 
 ---
@@ -46,7 +46,7 @@ This file records how I used the Code0 (CodeZero) VS Code extension while buildi
 - **What I verified myself:**
   - I reproduced issue 2 in Postman before fixing it: `{"amount": 0.004}` returned 201. 
   - After the fix, `0.004` and `0099-01` both return 400. 
-  - I added tests for amount precision, zero amount, the month year range, an invalid update leaving the stored expense unchanged, an empty summary, and month boundaries. `npm test` passes with 12 tests. 
+  - I added tests for amount precision, zero amount, the month year range, an invalid update leaving the stored expense unchanged, an empty summary, and month boundaries. `npm test` passes with 18 tests. 
 - **Outcome:** Kept both findings but chose my own fixes: months are restricted to 1900-2099 instead of special-casing low years, and amounts are limited to 2 decimals in the validator (and in the form) instead of storing more precision. I added only the tests covering behavior I changed and skipped lower-value ones, such as ordering of same-date expenses.
 
 ---
